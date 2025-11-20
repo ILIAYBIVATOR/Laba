@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+
+void main(List<String> args) {
+  runApp(MaterialApp(home: CustomTextedit()));
+}
+
+class CustomTextedit extends StatefulWidget {
+  const CustomTextedit({super.key});
+
+  @override
+  State<CustomTextedit> createState() => _CustomTexteditState();
+}
+
+class _CustomTexteditState extends State<CustomTextedit> {
+  final formKey = GlobalKey<FormState>();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Form(
+        key: formKey,
+        child: Column(
+          children: [
+            TextFormField(
+              decoration: InputDecoration(
+                hintText: "ima",
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "pole ne naideno";
+                }
+                return null;
+              },
+            ),
+            SizedBox(height: 15),
+
+            TextFormField(
+              decoration: InputDecoration(
+                hintText: "parol",
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || value.length < 6) {
+                  return "mimimalni razmer 6";
+                }
+                return null;
+              },
+            ),
+            SizedBox(height: 15),
+
+            TextFormField(
+              decoration: InputDecoration(
+                hintText: "pochta",
+
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || !value.contains("@")) {
+                  return "nepravilnaia pochta";
+                }
+                return null;
+              },
+            ),
+
+            TextButton(onPressed: () {
+              formKey.currentState!.validate();
+            }, child: Text("knopka")),
+          ],
+        ),
+      ),
+    );
+  }
+}
